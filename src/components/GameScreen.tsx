@@ -293,7 +293,6 @@ export function GameScreen({
   }, [level, clearTransient]);
 
   const handleHint = useCallback(() => {
-    if (locked) return;
     if (stats.remaining === 0) return;
     if (hintIndex !== null) {
       flashToast('提示已经指着这一格。', 1300);
@@ -319,7 +318,7 @@ export function GameScreen({
     sound.play('hint');
     vibrate([8, 20, 8]);
     flashToast('试试这一格。', 1800);
-  }, [board, flashToast, hintIndex, level.id, level.size, locked, stats.remaining]);
+  }, [board, flashToast, hintIndex, level.id, level.size, stats.remaining]);
 
   useEffect(() => {
     const handleKeyDown = (event: KeyboardEvent) => {
@@ -451,7 +450,7 @@ export function GameScreen({
               type="button"
               className={`control-button control-button--hint ${hintIndex !== null ? 'is-active' : ''}`}
               onClick={handleHint}
-              disabled={locked || showWin}
+              disabled={showWin}
               title="显示下一步 (H)"
             >
               <span className="control-button__icon"><Lightbulb size={19} /></span>
