@@ -295,7 +295,7 @@ export function GameScreen({
   const handleHint = useCallback(() => {
     if (stats.remaining === 0) return;
     if (hintIndex !== null) {
-      flashToast('提示已经指着这一格。', 1300);
+      flashToast('试试这一格。', 1800);
       return;
     }
 
