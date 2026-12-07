@@ -198,7 +198,7 @@ export function GameScreen({
         setShakeIndex(index);
         sound.play('error');
         vibrate(25);
-        flashToast('这块还没有亮，找找旁边的 +。');
+        flashToast('这块还没有亮。');
         clearTimer(shakeTimer);
         shakeTimer.current = window.setTimeout(() => setShakeIndex(null), 420);
         return;
