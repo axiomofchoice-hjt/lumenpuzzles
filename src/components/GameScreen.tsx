@@ -78,9 +78,11 @@ export function GameScreen({
   const earnedStars = Math.max(1, 3 - hintsUsed);
   const canUndo = history.length > 0;
   const nextLevel = level.id < 10 ? getLevel(level.id + 1) : null;
-  const progressPercent = initialBlocks === 0 ? 0 : (stats.remaining / initialBlocks) * 100;
+  const clearedPercent =
+    initialBlocks === 0 ? 0 : ((initialBlocks - stats.remaining) / initialBlocks) * 100;
+  const progressPercent = Math.max(0, Math.min(100, clearedPercent));
   const progressStyle = {
-    '--progress': `${Math.max(0, Math.min(100, progressPercent))}%`,
+    '--progress': `${progressPercent}%`,
     '--level-accent': level.accent,
   } as CSSProperties;
 
@@ -415,7 +417,7 @@ export function GameScreen({
             </div>
             <div className="progress-dial">
               <div className="progress-dial__inner">
-                <strong>{Math.round(100 - progressPercent)}<span>%</span></strong>
+                <strong>{Math.round(progressPercent)}<span>%</span></strong>
                 <span>已清理</span>
               </div>
             </div>
