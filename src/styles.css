@@ -1240,7 +1240,8 @@ kbd {
   box-shadow:
     0 28px 70px -48px rgba(99, 74, 36, 0.58),
     inset 0 1px 0 rgba(255, 255, 255, 0.8);
-  backdrop-filter: blur(12px);
+  /* Blur removed: Chrome 158 windowed mode paints a stray dark band inside
+     backdrop-filter layers. The panel reads the same over the page gradient. */
 }
 
 .stage-glow {
@@ -1843,7 +1844,8 @@ kbd {
   border-radius: 20px;
   background: rgba(255, 252, 246, 0.55);
   box-shadow: 0 16px 38px -34px rgba(94, 69, 31, 0.58);
-  backdrop-filter: blur(8px);
+  /* Blur removed for the same Chrome 158 band; over the page background the
+     panel is visually identical. */
 }
 
 .side-card__head {
