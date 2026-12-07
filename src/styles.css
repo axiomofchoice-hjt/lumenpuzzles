@@ -1526,7 +1526,7 @@ kbd {
   animation: tile-shake 360ms ease;
 }
 
-.tile.is-hint::after {
+.cell.is-hint::after {
   position: absolute;
   inset: -5px;
   z-index: 3;
