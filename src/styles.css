@@ -210,14 +210,6 @@ kbd {
     inset 0 0 0 1px rgba(255, 255, 255, 0.45);
 }
 
-.brand__core {
-  position: absolute;
-  inset: 10px;
-  border-radius: 50%;
-  background: #fff8e2;
-  opacity: 0.76;
-}
-
 .brand__ray {
   position: absolute;
   top: 50%;
@@ -265,10 +257,6 @@ kbd {
 .brand--compact .brand__mark {
   width: 30px;
   height: 30px;
-}
-
-.brand--compact .brand__core {
-  inset: 8px;
 }
 
 .brand--compact .brand__word strong {
