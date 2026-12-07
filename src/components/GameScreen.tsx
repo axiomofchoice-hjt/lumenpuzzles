@@ -44,6 +44,72 @@ function vibrate(pattern: number | number[]) {
   }
 }
 
+/** Matches the CSS `ease` timing used by the dial's `--progress` transition. */
+const easeProgress = (() => {
+  const p1x = 0.25;
+  const p1y = 0.1;
+  const p2x = 0.25;
+  const p2y = 1;
+  const cx = 3 * p1x;
+  const bx = 3 * (p2x - p1x) - cx;
+  const ax = 1 - cx - bx;
+  const cy = 3 * p1y;
+  const by = 3 * (p2y - p1y) - cy;
+  const ay = 1 - cy - by;
+  const sampleX = (t: number) => ((ax * t + bx) * t + cx) * t;
+  const sampleY = (t: number) => ((ay * t + by) * t + cy) * t;
+  const sampleDx = (t: number) => (3 * ax * t + 2 * bx) * t + cx;
+
+  return (progress: number) => {
+    let t = progress;
+    for (let i = 0; i < 8; i += 1) {
+      const error = sampleX(t) - progress;
+      if (Math.abs(error) < 1e-5) break;
+      const slope = sampleDx(t);
+      if (Math.abs(slope) < 1e-5) break;
+      t -= error / slope;
+    }
+    return sampleY(Math.min(1, Math.max(0, t)));
+  };
+})();
+
+const PROGRESS_ANIM_MS = 500;
+
+function useAnimatedNumber(target: number, duration = PROGRESS_ANIM_MS) {
+  const [value, setValue] = useState(target);
+  const valueRef = useRef(target);
+
+  useEffect(() => {
+    const from = valueRef.current;
+    if (from === target) return;
+
+    if (
+      duration <= 0 ||
+      (typeof window !== 'undefined' &&
+        window.matchMedia?.('(prefers-reduced-motion: reduce)').matches)
+    ) {
+      valueRef.current = target;
+      setValue(target);
+      return;
+    }
+
+    const start = performance.now();
+    let frame = 0;
+    const tick = (now: number) => {
+      const progress = Math.min(1, (now - start) / duration);
+      const next = from + (target - from) * easeProgress(progress);
+      valueRef.current = next;
+      setValue(next);
+      if (progress < 1) frame = requestAnimationFrame(tick);
+    };
+    frame = requestAnimationFrame(tick);
+
+    return () => cancelAnimationFrame(frame);
+  }, [target, duration]);
+
+  return value;
+}
+
 export function GameScreen({
   level,
   soundOn,
@@ -81,6 +147,7 @@ export function GameScreen({
   const clearedPercent =
     initialBlocks === 0 ? 0 : ((initialBlocks - stats.remaining) / initialBlocks) * 100;
   const progressPercent = Math.max(0, Math.min(100, clearedPercent));
+  const displayedPercent = useAnimatedNumber(progressPercent);
   const progressStyle = {
     '--progress': `${progressPercent}%`,
     '--level-accent': level.accent,
@@ -417,7 +484,7 @@ export function GameScreen({
             </div>
             <div className="progress-dial">
               <div className="progress-dial__inner">
-                <strong>{Math.round(progressPercent)}<span>%</span></strong>
+                <strong>{Math.round(displayedPercent)}<span>%</span></strong>
                 <span>已清理</span>
               </div>
             </div>
