@@ -1,4 +1,4 @@
-type SoundName = 'plus' | 'minus' | 'error' | 'undo' | 'hint' | 'win' | 'click';
+type SoundName = 'plus' | 'error' | 'undo' | 'hint' | 'win' | 'click';
 
 class SoundEngine {
   private context: AudioContext | null = null;
@@ -74,10 +74,6 @@ class SoundEngine {
       case 'plus':
         this.tone(523.25, 0.26, { type: 'sine', volume: 0.07 });
         this.tone(783.99, 0.28, { type: 'sine', volume: 0.035, delay: 0.025 });
-        break;
-      case 'minus':
-        this.tone(293.66, 0.24, { type: 'triangle', volume: 0.055 });
-        this.tone(220, 0.22, { type: 'sine', volume: 0.025, delay: 0.02 });
         break;
       case 'error':
         this.tone(150, 0.13, { type: 'triangle', volume: 0.055, slideTo: 110 });

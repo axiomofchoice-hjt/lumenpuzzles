@@ -237,7 +237,7 @@ export function GameScreen({
         setEffects({});
       }
 
-      sound.play(result.removedSign === 1 ? 'plus' : 'minus');
+      sound.play('plus');
       vibrate(result.removedSign === 1 ? [10, 24, 8] : 12);
 
       if (result.won) {
