@@ -1,5 +1,8 @@
 name: Deploy to gh-pages
 
+# This repository uses SHA-256 object IDs. Use native Git to fetch and publish;
+# the standard checkout/deploy actions do not support it yet.
+
 on:
   push:
     branches: [main]

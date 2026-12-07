@@ -4,6 +4,8 @@
 
 ![流明首页](docs/home.webp)
 
+在线预览：https://axiomofchoice-hjt.github.io/lumenpuzzles/
+
 ## 玩法
 
 - 点击**亮着**的方块，它会消失。
@@ -14,6 +16,10 @@
 星级与提示次数挂钩：不用提示得 3 星，用 1 次得 2 星，用 2 次及以上得 1 星。进度、星级和声音设置保存在 `localStorage` 中（键名 `lumen.progress.v1`）。
 
 ![游戏界面](docs/game.webp)
+
+## 部署
+
+推送到 `main` 后会触发 `.github/workflows/deploy.yml`：运行测试、构建，并把 `dist` 发布到 `gh-pages` 分支。仓库使用 SHA-256 对象格式，所以 workflow 使用原生 Git 完成检出和发布。
 
 ## 本地运行
 
