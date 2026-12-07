@@ -1054,9 +1054,12 @@ kbd {
 .game {
   position: relative;
   z-index: 1;
+  display: flex;
+  flex-direction: column;
+  height: 100dvh;
   min-height: 100dvh;
   padding-bottom: calc(46px + env(safe-area-inset-bottom));
-  overflow-x: clip;
+  overflow: hidden;
 }
 
 .game__nav {
@@ -1107,7 +1110,9 @@ kbd {
   display: grid;
   grid-template-columns: minmax(0, 1fr) 246px;
   gap: clamp(24px, 4vw, 42px);
-  align-items: start;
+  align-items: stretch;
+  flex: 1 1 auto;
+  min-height: 0;
   width: 100%;
   max-width: 1030px;
   margin: 10px auto 0;
@@ -1115,7 +1120,10 @@ kbd {
 }
 
 .play-area {
+  display: flex;
+  flex-direction: column;
   min-width: 0;
+  min-height: 0;
 }
 
 .level-intro {
@@ -1227,10 +1235,12 @@ kbd {
 .board-stage {
   position: relative;
   display: flex;
+  flex: 1 1 auto;
   align-items: center;
   justify-content: center;
-  min-height: 300px;
+  min-height: 0;
   padding: clamp(13px, 2.6vw, 27px);
+  container-type: size;
   overflow: hidden;
   border: 1px solid rgba(255, 255, 255, 0.7);
   border-radius: 31px;
@@ -1275,6 +1285,7 @@ kbd {
   position: relative;
   z-index: 2;
   width: min(100%, var(--board-max));
+  width: min(100%, var(--board-max), 100cqh);
   margin: 0 auto;
   padding: clamp(9px, 1.5vw, 15px);
   border-radius: 28px;
@@ -1833,6 +1844,7 @@ kbd {
 .side-panel {
   position: sticky;
   top: 20px;
+  align-self: start;
   display: grid;
   gap: 13px;
   padding-top: 62px;
@@ -3013,7 +3025,7 @@ kbd {
   }
 
   .board-stage {
-    min-height: 260px;
+    min-height: 0;
     border-radius: 25px;
   }
 
@@ -3468,6 +3480,95 @@ kbd {
 
   .stuck-modal__actions .button {
     width: 100%;
+  }
+}
+
+@media (max-height: 800px) {
+  .game {
+    padding-bottom: calc(24px + env(safe-area-inset-bottom));
+  }
+}
+
+@media (max-height: 720px) {
+  .game {
+    padding-bottom: calc(16px + env(safe-area-inset-bottom));
+  }
+
+  .game__nav {
+    padding-top: calc(12px + env(safe-area-inset-top));
+  }
+
+  .level-intro {
+    min-height: 0;
+    margin: 6px 0 9px;
+  }
+
+  .level-intro__chip {
+    width: 44px;
+    height: 44px;
+  }
+
+  .level-intro__chip strong {
+    font-size: 19px;
+  }
+
+  .game-stats {
+    margin-bottom: 8px;
+  }
+
+  .game-stat {
+    min-height: 42px;
+    padding: 6px 8px;
+  }
+
+  .game-stat > strong {
+    font-size: 20px;
+  }
+
+  .game-controls {
+    margin-top: 8px;
+  }
+
+  .control-button {
+    min-height: 44px;
+  }
+
+  .mobile-note {
+    display: none;
+  }
+
+  .mobile-legend {
+    margin-top: 8px;
+  }
+
+  .side-card {
+    padding: 12px;
+  }
+
+  .progress-dial {
+    width: 96px;
+    height: 96px;
+    margin: 9px auto 8px;
+  }
+
+  .progress-dial__inner strong {
+    font-size: 26px;
+  }
+}
+
+@media (max-height: 620px) {
+  .mobile-legend {
+    display: none;
+  }
+
+  .level-intro p {
+    display: none;
+  }
+}
+
+@media (max-height: 640px) and (min-width: 961px) {
+  .side-panel {
+    padding-top: 0;
   }
 }
 
