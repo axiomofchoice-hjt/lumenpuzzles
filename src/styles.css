@@ -538,16 +538,18 @@ kbd {
 }
 
 .orbital::before {
-  top: 12%;
-  left: 18%;
+  top: 0;
+  left: 50%;
+  transform: translate(-50%, -50%);
 }
 
 .orbital::after {
-  right: 8%;
-  bottom: 22%;
+  top: 50%;
+  right: 0;
   width: 5px;
   height: 5px;
   background: #9aabe8;
+  transform: translate(50%, -50%);
 }
 
 .orbital--one {
