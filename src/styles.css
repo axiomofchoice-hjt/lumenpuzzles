@@ -1744,7 +1744,8 @@ kbd {
   line-height: 1;
 }
 
-.control-button--hint.is-active {
+.control-button--hint.is-active,
+.control-button--next {
   border-color: color-mix(in srgb, var(--level-accent) 30%, transparent);
   background: rgba(255, 249, 231, 0.86);
 }
@@ -2458,16 +2459,6 @@ kbd {
 
 .win-modal__actions > .button {
   width: 100%;
-}
-
-.win-modal__secondary {
-  display: flex;
-  justify-content: center;
-  gap: 5px;
-}
-
-.win-modal__secondary .button {
-  flex: 1;
 }
 
 .stuck-modal {

@@ -1,7 +1,9 @@
 import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties } from 'react';
 import {
   ArrowLeft,
+  ArrowRight,
   CircleHelp,
+  Home,
   Lightbulb,
   RotateCcw,
   Sparkles,
@@ -446,17 +448,30 @@ export function GameScreen({
               <span className="control-button__label">撤销</span>
               <kbd>Z</kbd>
             </button>
-            <button
-              type="button"
-              className={`control-button control-button--hint ${hintIndex !== null ? 'is-active' : ''}`}
-              onClick={handleHint}
-              disabled={showWin}
-              title="显示下一步 (H)"
-            >
-              <span className="control-button__icon"><Lightbulb size={19} /></span>
-              <span className="control-button__label">提示</span>
-              <kbd>H</kbd>
-            </button>
+            {stats.remaining === 0 ? (
+              <button
+                type="button"
+                className="control-button control-button--next"
+                onClick={handleNext}
+                title={nextLevel ? '下一关' : '返回关卡'}
+              >
+                <span className="control-button__icon">
+                  {nextLevel ? <ArrowRight size={19} /> : <Home size={19} />}
+                </span>
+                <span className="control-button__label">{nextLevel ? '下一关' : '返回关卡'}</span>
+              </button>
+            ) : (
+              <button
+                type="button"
+                className={`control-button control-button--hint ${hintIndex !== null ? 'is-active' : ''}`}
+                onClick={handleHint}
+                title="显示下一步 (H)"
+              >
+                <span className="control-button__icon"><Lightbulb size={19} /></span>
+                <span className="control-button__label">提示</span>
+                <kbd>H</kbd>
+              </button>
+            )}
             <button
               type="button"
               className="control-button"
@@ -531,8 +546,8 @@ export function GameScreen({
           moves={history.length}
           hintsUsed={hintsUsed}
           onNext={handleNext}
-          onReplay={handleRestart}
           onHome={onExit}
+          onClose={() => setShowWin(false)}
         />
       ) : null}
 

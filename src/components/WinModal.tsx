@@ -1,5 +1,5 @@
 import { useMemo } from 'react';
-import { ArrowRight, Home, RotateCcw } from 'lucide-react';
+import { ArrowRight, Home } from 'lucide-react';
 import { Modal } from './Modal';
 import { Stars } from './Stars';
 import type { Level } from '../game/types';
@@ -11,8 +11,8 @@ interface WinModalProps {
   moves: number;
   hintsUsed: number;
   onNext: () => void;
-  onReplay: () => void;
   onHome: () => void;
+  onClose: () => void;
 }
 
 const CONFETTI_COLORS = ['#f3b14a', '#f07b58', '#6f8fe8', '#7fc7bd', '#d9a4d1', '#f5d27b'];
@@ -24,8 +24,8 @@ export function WinModal({
   moves,
   hintsUsed,
   onNext,
-  onReplay,
   onHome,
+  onClose,
 }: WinModalProps) {
   const confetti = useMemo(
     () =>
@@ -42,7 +42,13 @@ export function WinModal({
   );
 
   return (
-    <Modal labelledBy="win-title" className="win-modal" dismissible={false} showClose={false}>
+    <Modal
+      labelledBy="win-title"
+      className="win-modal"
+      dismissible
+      showClose={false}
+      onClose={onClose}
+    >
       <div className="confetti" aria-hidden="true">
         {confetti.map((piece) => (
           <span
@@ -88,18 +94,6 @@ export function WinModal({
             <Home size={17} />
           </button>
         )}
-        <div className="win-modal__secondary">
-          <button type="button" className="button button--ghost button--small" onClick={onReplay}>
-            <RotateCcw size={15} />
-            再玩一次
-          </button>
-          {nextLevel ? (
-            <button type="button" className="button button--ghost button--small" onClick={onHome}>
-              <Home size={15} />
-              返回关卡
-            </button>
-          ) : null}
-        </div>
       </div>
     </Modal>
   );
