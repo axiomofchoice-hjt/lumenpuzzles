@@ -176,6 +176,12 @@ export function GameScreen({
     sound.setEnabled(soundOn);
   }, [soundOn]);
 
+  useEffect(() => {
+    // Warm the audio pipeline when the board opens so the first tile click
+    // doesn't pay the AudioContext/device cold start.
+    sound.unlock();
+  }, []);
+
   const flashToast = useCallback((message: string, duration = 1900) => {
     setToast(message);
     clearTimer(toastTimer);

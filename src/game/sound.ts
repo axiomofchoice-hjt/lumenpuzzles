@@ -3,6 +3,7 @@ type SoundName = 'plus' | 'minus' | 'error' | 'undo' | 'hint' | 'win' | 'click';
 class SoundEngine {
   private context: AudioContext | null = null;
   private enabled = true;
+  private unlocked = false;
 
   setEnabled(enabled: boolean) {
     this.enabled = enabled;
@@ -20,6 +21,22 @@ class SoundEngine {
     }
     if (this.context.state === 'suspended') void this.context.resume();
     return this.context;
+  }
+
+  /** Force the audio device to initialise before the first real sound. */
+  unlock() {
+    if (!this.enabled) return;
+    const context = this.getContext();
+    if (!context || this.unlocked) return;
+    this.unlocked = true;
+    // A silent one-sample buffer is enough to start the audio pipeline; doing
+    // this on the first tile click instead can stall the UI for up to ~1s on
+    // Windows while the output device spins up.
+    const buffer = context.createBuffer(1, 1, context.sampleRate);
+    const source = context.createBufferSource();
+    source.buffer = buffer;
+    source.connect(context.destination);
+    source.start(0);
   }
 
   private tone(
