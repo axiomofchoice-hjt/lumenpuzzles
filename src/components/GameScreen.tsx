@@ -541,8 +541,7 @@ export function GameScreen({
         <StuckModal
           canUndo={canUndo}
           onUndo={handleUndo}
-          onRestart={handleRestart}
-          onHome={onExit}
+          onClose={() => setShowStuck(false)}
         />
       ) : null}
     </div>
