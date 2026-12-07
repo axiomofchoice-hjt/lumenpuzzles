@@ -1,0 +1,11 @@
+{
+  "ProjectId": "",
+  "ProductCode": "deepseek-harness",
+  "ProductName": "DeepSeek Harness",
+  "ProductVersion": "0.2.2-rc.5",
+  "Platform": "web",
+  "Source": "agent-self-report",
+  "Status": "identified",
+  "Time": 1796659837040,
+  "SkillVersion": "1.2.2"
+}

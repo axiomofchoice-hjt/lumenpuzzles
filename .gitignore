@@ -4,3 +4,7 @@ dist
 *.local
 .DS_Store
 *.png
+__pycache__/
+*.pyc
+_tmp/.aiworks-collection/
+.dsh/tmp/
