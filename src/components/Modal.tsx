@@ -78,7 +78,14 @@ export function Modal({
     <div
       className="modal-backdrop"
       onMouseDown={(event) => {
-        if (event.target === event.currentTarget && dismissible) closeRef.current?.();
+        if (event.target !== event.currentTarget) return;
+        if (dismissible) {
+          closeRef.current?.();
+          return;
+        }
+        // Non-dismissible: keep focus inside the dialog instead of letting the
+        // click move it to <body>, which also triggered repaint glitches.
+        event.preventDefault();
       }}
     >
       <div
