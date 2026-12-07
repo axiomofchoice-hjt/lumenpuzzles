@@ -2042,27 +2042,17 @@ kbd {
   align-items: center;
   justify-content: center;
   padding: 18px;
-  /* Own compositing layer: the full-viewport backdrop blur is otherwise prone
-     to Chromium repaint artifacts (stray bars/seams) after clicks. */
-  transform: translateZ(0);
-  backdrop-filter: blur(9px);
-  -webkit-backdrop-filter: blur(9px);
-}
-
-/* The fade lives on a separate layer so the element carrying backdrop-filter
-   never animates its opacity (a known source of blurred-overlay artifacts). */
-.modal-backdrop::before {
-  position: absolute;
-  inset: 0;
-  content: "";
-  pointer-events: none;
-  background: rgba(42, 36, 28, 0.42);
+  /* No backdrop-filter here: Chrome 158 in a windowed browser paints a stray
+     dark band near the top of the viewport for a full-viewport backdrop blur
+     (gone in fullscreen and when the filter is disabled), so the overlay uses
+     a plain, slightly denser scrim instead. */
+  background:
+    radial-gradient(ellipse at 50% 44%, rgba(42, 36, 28, 0.5), rgba(35, 29, 22, 0.64));
   animation: backdrop-in 220ms ease both;
 }
 
 .modal-card {
   position: relative;
-  z-index: 1;
   width: min(560px, 100%);
   max-height: 92dvh;
   padding: clamp(24px, 4vw, 34px);
