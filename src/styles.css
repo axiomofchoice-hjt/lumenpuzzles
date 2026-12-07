@@ -3,6 +3,19 @@
    Light, paper and a little bit of shadow.
    ========================================================= */
 
+*,
+*::before,
+*::after {
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+input,
+textarea {
+  -webkit-user-select: text;
+  user-select: text;
+}
+
 :root {
   --paper: #f7f2e8;
   --paper-deep: #efe7d8;
