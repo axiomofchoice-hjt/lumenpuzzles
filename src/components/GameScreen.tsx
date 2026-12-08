@@ -256,11 +256,14 @@ export function GameScreen({
 
       if (result.won) {
         setLocked(true);
+        // Record the clear before the dialog delay: the next-level control is
+        // already live, and leaving the level during that pause must not lose
+        // the stars or the unlock.
+        onComplete(level.id, earnedStars);
         clearTimer(outcomeTimer);
         outcomeTimer.current = window.setTimeout(() => {
           setShowWin(true);
           sound.play('win');
-          onComplete(level.id, earnedStars);
         }, WIN_DELAY);
       } else if (result.dead) {
         setLocked(true);
