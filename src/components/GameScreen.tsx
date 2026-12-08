@@ -31,6 +31,8 @@ import type { Board as BoardState, Level } from '../game/types';
 
 interface GameScreenProps {
   level: Level;
+  /** Set while an app-level dialog (the how-to-play modal) owns the input. */
+  inputLocked: boolean;
   soundOn: boolean;
   onToggleSound: () => void;
   onExit: () => void;
@@ -133,6 +135,7 @@ function useAnimatedNumber(target: number, duration = PROGRESS_ANIM_MS) {
 
 export function GameScreen({
   level,
+  inputLocked,
   soundOn,
   onToggleSound,
   onExit,
@@ -342,7 +345,7 @@ export function GameScreen({
       if (event.metaKey || event.ctrlKey || event.altKey) return;
       const target = event.target as HTMLElement | null;
       if (target && (target.tagName === 'INPUT' || target.tagName === 'TEXTAREA')) return;
-      if (showWin || showStuck) return;
+      if (inputLocked || showWin || showStuck) return;
       if (event.key === 'z' || event.key === 'Z') {
         event.preventDefault();
         handleUndo();
@@ -356,7 +359,7 @@ export function GameScreen({
     };
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [handleHint, handleRestart, handleUndo, showStuck, showWin]);
+  }, [handleHint, handleRestart, handleUndo, inputLocked, showStuck, showWin]);
 
   const handleNext = () => {
     if (!nextLevel) {

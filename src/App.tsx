@@ -90,6 +90,7 @@ export default function App() {
         <GameScreen
           key={view.levelId}
           level={getLevel(view.levelId)}
+          inputLocked={tutorialMode !== null}
           soundOn={progress.soundOn}
           onToggleSound={handleToggleSound}
           onExit={() => setView({ screen: 'home' })}
