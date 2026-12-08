@@ -93,3 +93,7 @@ docs/                截图
 - 界面截图放在 `docs/`，使用 `.webp` 格式；改动界面后同步更新截图和 README。
 
 提交前请确认 `npm test` 与 `npm run build` 均通过。
+
+## 许可证
+
+[MIT](LICENSE) © 2026 axiomofchoice-hjt
