@@ -1,10 +1,6 @@
-interface BrandProps {
-  compact?: boolean;
-}
-
-export function Brand({ compact = false }: BrandProps) {
+export function Brand() {
   return (
-    <div className={`brand ${compact ? 'brand--compact' : ''}`}>
+    <div className="brand">
       <span className="brand__mark" aria-hidden="true">
         <span className="brand__ray brand__ray--one" />
         <span className="brand__ray brand__ray--two" />

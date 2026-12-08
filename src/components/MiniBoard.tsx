@@ -1,3 +1,4 @@
+import type { CSSProperties } from 'react';
 import { parseRows } from '../game/engine';
 import type { Board } from '../game/types';
 
@@ -14,11 +15,14 @@ export function MiniBoard({ rows, size, dimmed = false, className = '', ariaHidd
   return (
     <span
       className={`mini-board ${dimmed ? 'is-dimmed' : ''} ${className}`}
-      style={{ ['--mini-size' as string]: size }}
+      style={{ '--mini-size': size } as CSSProperties}
       aria-hidden={ariaHidden || undefined}
     >
       {board.map((cell, index) => (
-        <span key={index} className={`mini-cell ${cell ? `mini-cell--${cell.sign === 1 ? 'plus' : 'minus'}` : ''}`}>
+        <span
+          key={index}
+          className={`mini-cell ${cell ? `mini-cell--${cell.sign === 1 ? 'plus' : 'minus'}` : ''}`}
+        >
           {cell ? (
             <span className={`mini-tile ${cell.lit ? 'is-lit' : 'is-unlit'}`}>
               {cell.sign === 1 ? '+' : '−'}

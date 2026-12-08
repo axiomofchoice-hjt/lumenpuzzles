@@ -1,4 +1,12 @@
-import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties } from 'react';
+import {
+  useCallback,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+  type CSSProperties,
+  type MutableRefObject,
+} from 'react';
 import {
   ArrowLeft,
   ArrowRight,
@@ -16,7 +24,7 @@ import { StuckModal } from './StuckModal';
 import { WinModal } from './WinModal';
 import { CANONICAL_SOLUTIONS } from '../game/solutions';
 import { applyMove, boardStats, parseLevel } from '../game/engine';
-import { getChapter, getLevel } from '../game/levels';
+import { getChapter, getLevel, LEVELS } from '../game/levels';
 import { solveBoard, nextFromKnownSolution } from '../game/solver';
 import { sound } from '../game/sound';
 import type { Board as BoardState, Level } from '../game/types';
@@ -36,13 +44,28 @@ const STUCK_DELAY = 520;
 const EFFECT_DURATION = 460;
 const GHOST_DURATION = 480;
 
+function prefersReducedMotion(): boolean {
+  return (
+    typeof window !== 'undefined' &&
+    (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false)
+  );
+}
+
 function vibrate(pattern: number | number[]) {
+  if (prefersReducedMotion()) return;
   if (typeof navigator !== 'undefined' && 'vibrate' in navigator) {
     try {
       navigator.vibrate(pattern);
     } catch {
       // Vibration is a nicety, not a requirement.
     }
+  }
+}
+
+function clearTimer(ref: MutableRefObject<number | null>) {
+  if (ref.current !== null) {
+    window.clearTimeout(ref.current);
+    ref.current = null;
   }
 }
 
@@ -85,11 +108,7 @@ function useAnimatedNumber(target: number, duration = PROGRESS_ANIM_MS) {
     const from = valueRef.current;
     if (from === target) return;
 
-    if (
-      duration <= 0 ||
-      (typeof window !== 'undefined' &&
-        window.matchMedia?.('(prefers-reduced-motion: reduce)').matches)
-    ) {
+    if (duration <= 0 || prefersReducedMotion()) {
       valueRef.current = target;
       setValue(target);
       return;
@@ -145,7 +164,7 @@ export function GameScreen({
   const initialBlocks = useMemo(() => boardStats(parseLevel(level)).remaining, [level]);
   const earnedStars = Math.max(1, 3 - hintsUsed);
   const canUndo = history.length > 0;
-  const nextLevel = level.id < 10 ? getLevel(level.id + 1) : null;
+  const nextLevel = level.id < LEVELS.length ? getLevel(level.id + 1) : null;
   const clearedPercent =
     initialBlocks === 0 ? 0 : ((initialBlocks - stats.remaining) / initialBlocks) * 100;
   const progressPercent = Math.max(0, Math.min(100, clearedPercent));
@@ -154,13 +173,6 @@ export function GameScreen({
     '--progress': `${progressPercent}%`,
     '--level-accent': level.accent,
   } as CSSProperties;
-
-  const clearTimer = (ref: React.MutableRefObject<number | null>) => {
-    if (ref.current !== null) {
-      window.clearTimeout(ref.current);
-      ref.current = null;
-    }
-  };
 
   const clearTransient = useCallback(() => {
     clearTimer(ghostTimer);
@@ -239,7 +251,7 @@ export function GameScreen({
         setEffects({});
       }
 
-      sound.play('plus');
+      sound.play('remove');
       vibrate(result.removedSign === 1 ? [10, 24, 8] : 12);
 
       if (result.won) {

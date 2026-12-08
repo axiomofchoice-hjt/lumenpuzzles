@@ -1,4 +1,4 @@
-type SoundName = 'plus' | 'error' | 'undo' | 'hint' | 'win' | 'click';
+type SoundName = 'remove' | 'error' | 'undo' | 'hint' | 'win' | 'click';
 
 class SoundEngine {
   private context: AudioContext | null = null;
@@ -71,7 +71,7 @@ class SoundEngine {
 
   play(name: SoundName) {
     switch (name) {
-      case 'plus':
+      case 'remove':
         this.tone(523.25, 0.26, { type: 'sine', volume: 0.07 });
         this.tone(783.99, 0.28, { type: 'sine', volume: 0.035, delay: 0.025 });
         break;

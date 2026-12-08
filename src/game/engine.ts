@@ -1,4 +1,4 @@
-import type { Board, Cell, Level, MoveResult, Sign } from './types';
+import type { Board, Level, MoveResult, Sign } from './types';
 
 const neighborCache = new Map<number, number[][]>();
 
@@ -27,16 +27,16 @@ export function getNeighbors(size: number): number[][] {
   return neighbors;
 }
 
-export function parseLevel(level: Level): Board {
+function parseBoardRows(size: number, rows: string[], source: string): Board {
   const board: Board = [];
-  if (level.rows.length !== level.size) {
-    throw new Error(`Level ${level.id}: row count does not match size`);
+  if (rows.length !== size) {
+    throw new Error(`${source}: row count does not match size`);
   }
 
-  for (const row of level.rows) {
+  for (const row of rows) {
     const tokens = row.trim().split(/\s+/);
-    if (tokens.length !== level.size) {
-      throw new Error(`Level ${level.id}: malformed row "${row}"`);
+    if (tokens.length !== size) {
+      throw new Error(`${source}: malformed row "${row}"`);
     }
     for (const token of tokens) {
       if (token === '.') {
@@ -46,13 +46,17 @@ export function parseLevel(level: Level): Board {
       const sign: Sign = token.startsWith('+') ? 1 : -1;
       const lit = token.endsWith('*');
       if (!lit && token !== '+' && token !== '-') {
-        throw new Error(`Level ${level.id}: unknown token "${token}"`);
+        throw new Error(`${source}: unknown token "${token}"`);
       }
       board.push({ sign, lit });
     }
   }
 
   return board;
+}
+
+export function parseLevel(level: Level): Board {
+  return parseBoardRows(level.size, level.rows, `Level ${level.id}`);
 }
 
 export function cloneBoard(board: Board): Board {
@@ -105,10 +109,6 @@ export function applyMove(board: Board, index: number, size: number): MoveResult
   };
 }
 
-export function boardToCells(board: Board): Array<Cell | null> {
-  return cloneBoard(board);
-}
-
 export function cellName(index: number, size: number): string {
   const row = Math.floor(index / size) + 1;
   const col = (index % size) + 1;
@@ -116,14 +116,5 @@ export function cellName(index: number, size: number): string {
 }
 
 export function parseRows(size: number, rows: string[]): Board {
-  return parseLevel({
-    id: 0,
-    name: '',
-    english: '',
-    subtitle: '',
-    chapter: '',
-    size,
-    rows,
-    accent: '#000000',
-  });
+  return parseBoardRows(size, rows, 'Board');
 }

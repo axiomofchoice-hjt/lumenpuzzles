@@ -80,7 +80,11 @@ export function Board({
                     <span className="tile__status" aria-hidden="true" />
                   </span>
                   {effect ? (
-                    <span key={effect.id} className={`tile__flash tile__flash--${effect.kind}`} aria-hidden="true" />
+                    <span
+                      key={effect.id}
+                      className={`tile__flash tile__flash--${effect.kind}`}
+                      aria-hidden="true"
+                    />
                   ) : null}
                 </button>
               ) : (

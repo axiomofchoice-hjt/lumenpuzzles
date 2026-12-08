@@ -10,7 +10,7 @@ import {
   Volume2,
   VolumeX,
 } from 'lucide-react';
-import { CHAPTERS, LEVELS, TOTAL_STARS } from '../game/levels';
+import { CHAPTERS, getLevel, LEVELS, TOTAL_STARS } from '../game/levels';
 import { completedLevels, totalStars } from '../game/storage';
 import type { Level, Progress } from '../game/types';
 import { Brand } from './Brand';
@@ -30,17 +30,17 @@ const CHAPTER_ACCENT: Record<string, string> = {
   dusk: '#827cc2',
 };
 
-function LevelCard({
-  level,
-  stars,
-  locked,
-  onPlay,
-}: {
+/** The 5×5 star-ring level used as the hero illustration. */
+const HERO_LEVEL = getLevel(7);
+
+interface LevelCardProps {
   level: Level;
   stars: number;
   locked: boolean;
   onPlay: (levelId: number) => void;
-}) {
+}
+
+function LevelCard({ level, stars, locked, onPlay }: LevelCardProps) {
   const completed = stars > 0;
   const style = { '--level-accent': level.accent } as CSSProperties;
 
@@ -50,7 +50,9 @@ function LevelCard({
       className={`level-card ${locked ? 'is-locked' : ''} ${completed ? 'is-complete' : ''}`}
       style={style}
       onClick={() => onPlay(level.id)}
-      aria-label={`第 ${level.id} 关 ${level.name}${locked ? '，未解锁' : completed ? `，${stars} 颗星` : ''}`}
+      aria-label={`第 ${level.id} 关 ${level.name}${
+        locked ? '，未解锁' : completed ? `，${stars} 颗星` : ''
+      }`}
       aria-disabled={locked}
     >
       <span className="level-card__preview">
@@ -153,7 +155,11 @@ export function HomeScreen({ progress, onPlay, onHelp, onToggleSound }: HomeScre
               点击亮块，清空棋盘。
             </p>
             <div className="hero__actions">
-              <button type="button" className="button button--primary button--hero" onClick={() => onPlay(nextLevel.id)}>
+              <button
+                type="button"
+                className="button button--primary button--hero"
+                onClick={() => onPlay(nextLevel.id)}
+              >
                 {allComplete ? <RotateCcw size={17} /> : <Play size={17} fill="currentColor" />}
                 {continueLabel}
                 <ArrowRight size={17} className="button__trail" />
@@ -180,7 +186,7 @@ export function HomeScreen({ progress, onPlay, onHelp, onToggleSound }: HomeScre
             <div className="orbital orbital--two" />
             <div className="hero-board-wrap">
               <div className="hero-board">
-                <MiniBoard rows={LEVELS[6].rows} size={5} ariaHidden />
+                <MiniBoard rows={HERO_LEVEL.rows} size={HERO_LEVEL.size} ariaHidden />
               </div>
             </div>
             <span className="floating-tile floating-tile--plus">+</span>
@@ -197,7 +203,10 @@ export function HomeScreen({ progress, onPlay, onHelp, onToggleSound }: HomeScre
           <span className="how-strip__arrow" aria-hidden="true">→</span>
           <div className="how-step">
             <span className="how-step__index">02</span>
-            <div><strong>看它改变什么</strong><span><b className="text-plus">+</b> 点亮 · <b className="text-minus">−</b> 熄灭</span></div>
+            <div>
+              <strong>看它改变什么</strong>
+              <span><b className="text-plus">+</b> 点亮 · <b className="text-minus">−</b> 熄灭</span>
+            </div>
           </div>
           <span className="how-strip__arrow" aria-hidden="true">→</span>
           <div className="how-step">

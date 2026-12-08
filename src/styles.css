@@ -254,15 +254,6 @@ kbd {
   letter-spacing: 0.4em;
 }
 
-.brand--compact .brand__mark {
-  width: 30px;
-  height: 30px;
-}
-
-.brand--compact .brand__word strong {
-  font-size: 17px;
-}
-
 /* ---------- Buttons ---------- */
 
 .button {
@@ -3066,10 +3057,6 @@ kbd {
 
   .win-modal {
     width: min(420px, 100%);
-  }
-
-  .win-modal__secondary .button {
-    font-size: 11px;
   }
 }
 
