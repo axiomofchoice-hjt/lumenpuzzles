@@ -24,7 +24,7 @@
 ## 本地运行
 
 ```bash
-npm install
+npm ci
 npm run dev
 ```
 
@@ -49,23 +49,47 @@ npm test
 | 撤销 | 底部「撤销」或 `Z` |
 | 提示 | 底部「提示」或 `H` |
 | 重来 | 底部「重来」或 `R` |
-| 关闭说明 | 弹窗右上角、点击遮罩或 `Esc` |
+| 进入下一关 | 清空棋盘后点击「下一关」 |
+| 关闭玩法弹窗 | 右上角关闭按钮、点击遮罩或 `Esc` |
+
+首次进入关卡时的三页教学不可跳过，需要按「下一步」看完。
 
 桌面端右侧会显示进度、规则和小提示；窄屏下自动收为棋盘下方的速览和提示卡。声音可随时开关，震动只在支持的设备上触发，并遵循系统的「减少动态效果」偏好。
+
+![移动端布局](docs/game-mobile.webp)
 
 ## 项目结构
 
 ```text
+public/
+  favicon.svg        站点图标
 src/
-  components/      首页、关卡、棋盘、教学与结算弹窗
+  main.tsx           React 入口
+  App.tsx            首页 / 关卡切换与进度存档
+  components/        首页、关卡、棋盘、教学与结算弹窗
   game/
-    levels.ts      10 个关卡布局与章节信息
-    engine.ts      3×3 邻域、落子、胜负与死局判定
-    solver.ts       DFS 求解器 / 已知解提示
-    solutions.ts   全部关卡的经验证解法
-    storage.ts     本地进度
-    sound.ts       Web Audio 合成音效
-  styles.css       纸感视觉、棋盘材质与动效
+    types.ts         棋盘、关卡与进度的类型
+    levels.ts        10 个关卡布局与章节信息
+    engine.ts        3×3 邻域、落子、胜负与死局判定
+    solver.ts        DFS 求解器 / 已知解提示
+    solutions.ts     全部关卡的经验证解法
+    storage.ts       本地进度读写与星级统计
+    sound.ts         Web Audio 合成音效
+    game.test.ts     关卡、规则与求解测试
+  styles.css         纸感视觉、棋盘材质与动效
+docs/                截图
+.github/workflows/   GitHub Pages 部署
 ```
 
 技术栈：React 18 + TypeScript + Vite 6 + Vitest + lucide-react。音效由 Web Audio 实时合成，没有外部音频资源。
+
+## 开发约定
+
+- TypeScript 以 `strict` 编译，并开启 `noUnusedLocals` / `noUnusedParameters`；`npm run build` 会先执行 `tsc --noEmit`。
+- 组件文件用 PascalCase，导出具名组件（入口 `App` 除外）；`src/game/` 下的逻辑不依赖 React，可直接单测。
+- 副作用集中在组件的 `useEffect` 和 `sound.ts`、`storage.ts` 中；纯函数优先。
+- 样式集中在 `src/styles.css`，沿用现有的 BEM 式命名（`block__element--modifier`）、`is-*` 状态类和 CSS 变量。
+- 提交信息沿用 Conventional Commits（`feat:` / `fix:` / `refactor:` / `docs:` / `chore:`），一次提交只做一类改动。
+- 界面截图放在 `docs/`，使用 `.webp` 格式；改动界面后同步更新截图和 README。
+
+提交前请确认 `npm test` 与 `npm run build` 均通过。
